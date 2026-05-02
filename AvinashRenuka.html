@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Avinash & Renuka | Wedding Blessings</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fef9f0;
+            scroll-behavior: smooth;
+            color: #2e241f;
+        }
+
+        /* ----- Floating Language Toggle (Circle) Top Right ----- */
+        .lang-toggle-circle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(255, 248, 225, 0.95);
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            border: 2px solid #d4af7a;
+            font-family: 'Inter', sans-serif;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #5a3e2b;
+            backdrop-filter: blur(4px);
+        }
+        .lang-toggle-circle:hover {
+            transform: scale(1.05);
+            background: #fff5e8;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+        }
+        @media (max-width: 768px) {
+            .lang-toggle-circle {
+                width: 45px;
+                height: 45px;
+                font-size: 1rem;
+                top: 12px;
+                right: 12px;
+            }
+        }
+
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            width: 100%;
+            background: url('./images/img09.jpeg') no-repeat center center/cover;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            z-index: 1;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.48);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            padding: 2rem;
+        }
+
+        .ganesh-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #ffefcf;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+            letter-spacing: 2px;
+            margin-bottom: 0.8rem;
+        }
+        .ganesh-circle {
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 248, 225, 0.9);
+            border-radius: 50%;
+            margin: 0 auto 1.2rem auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2), 0 0 0 4px #ffefcf;
+        }
+        .ganesh-circle img {
+            width: 200px;
+            height: 200px;
+            object-fit: contain;
+            border-radius: 50%;
+        }
+
+        .hero-content h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 2px 2px 12px rgba(0,0,0,0.5);
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            color: #fef3e2;
+            margin-bottom: 2rem;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1.2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #fff;
+            color: #8b5e3c;
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn i {
+            margin-right: 8px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #fff;
+            color: #fff;
+        }
+
+        .btn-outline:hover {
+            background: #fff;
+            color: #8b5e3c;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+            background: #f7e5cf;
+        }
+
+        .wedding-card-btn-special {
+            margin-top: 1.8rem;
+        }
+        .wedding-card-btn-special .btn-wedding-card {
+            background: #e7b874;
+            color: #2c1a0c;
+            border: none;
+        }
+        .wedding-card-btn-special .btn-wedding-card:hover {
+            background: #ffcb8a;
+        }
+
+        .section {
+            padding: 5rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 2.5rem;
+            color: #5a3e2b;
+        }
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: #d4af7a;
+            margin: 12px auto 0;
+        }
+
+        .video-wrapper {
+            background: #fbf5ea;
+            border-radius: 32px;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.2);
+            overflow: hidden;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+        }
+        .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: #000;
+        }
+
+        .two-videos-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .video-card {
+            background: #fbf5ea;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.2);
+        }
+        .video-card .video-wrapper {
+            border-radius: 0;
+            box-shadow: none;
+            margin: 0;
+        }
+        .video-card h3 {
+            text-align: center;
+            padding: 1rem;
+            font-family: 'Cormorant Garamond', serif;
+            color: #9b6a43;
+            background: #fff5e8;
+        }
+        @media (max-width: 768px) {
+            .two-videos-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+        }
+
+        .invitation-card {
+            background: linear-gradient(135deg, #fffaf2, #fff5e8);
+            border-radius: 48px;
+            padding: 2rem;
+            max-width: 700px;
+            margin: 2rem auto;
+            box-shadow: 0 28px 40px -20px rgba(0,0,0,0.2);
+            border: 1px solid #eedbc5;
+            text-align: center;
+        }
+        .invitation-card h3 {
+            font-size: 2rem;
+            font-family: 'Cormorant Garamond', serif;
+            color: #9b6a43;
+        }
+        .card-details {
+            margin: 1.5rem 0;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        .card-details a {
+            color: #9b6a43;
+            text-decoration: none;
+            word-break: break-all;
+        }
+        .card-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1.8rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .card-icons button {
+            background: #e9dccd;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 60px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            font-family: inherit;
+            color: #4a2f1c;
+            transition: 0.2s;
+        }
+        .card-icons button i {
+            margin-right: 8px;
+        }
+        .card-icons button:hover {
+            background: #d4b48c;
+            color: white;
+        }
+
+        .timer-section {
+            background: #f2eadf;
+            border-radius: 40px;
+            padding: 2rem;
+            text-align: center;
+        }
+        .timer-box {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 1.8rem;
+        }
+        .time-unit {
+            background: white;
+            border-radius: 30px;
+            padding: 1rem 1.8rem;
+            min-width: 110px;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+        }
+        .time-unit span {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #b47c48;
+            display: block;
+        }
+        .time-unit p {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .masonry-grid {
+            column-count: 2;
+            column-gap: 2rem;
+            margin-top: 2rem;
+        }
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 2rem;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 18px 30px -12px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s;
+            background: #fff6ec;
+        }
+        .masonry-item:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 24px 36px -14px rgba(0,0,0,0.25);
+        }
+        .masonry-item img {
+            width: 100%;
+            display: block;
+            min-height: 280px;
+            object-fit: cover;
+        }
+        .img-fallback {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(145deg, #f7e5cf, #ecdbba);
+            color: #9b6a43;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-align: center;
+            padding: 3rem 1.5rem;
+            width: 100%;
+            min-height: 320px;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .grid-caption {
+            padding: 1.2rem;
+            text-align: center;
+            background: white;
+            font-weight: 600;
+            font-size: 1rem;
+            border-top: 1px solid #f5e5d2;
+        }
+
+        footer {
+            background: #1f1a16;
+            color: #e7dacf;
+            padding: 2.5rem 2rem 1.8rem;
+            margin-top: 3rem;
+        }
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+        }
+        .brother-card {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            background: #2b241f;
+            padding: 1rem 2rem;
+            border-radius: 80px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            border: 1px solid #4a3a2e;
+        }
+        .brother-card:hover {
+            transform: translateY(-5px);
+            background: #3e2e24;
+            border-color: #dbbc87;
+            box-shadow: 0 12px 20px rgba(0,0,0,0.3);
+        }
+        .brother-card i {
+            font-size: 2.5rem;
+            color: #dbbc87;
+            transition: 0.2s;
+        }
+        .brother-card:hover i {
+            transform: scale(1.05);
+            color: #f5d69b;
+        }
+        .brother-info h4 {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        .brother-info p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+        .social-links a {
+            color: #e7dacf;
+            font-size: 1.8rem;
+            transition: 0.2s;
+        }
+        .social-links a:hover {
+            color: #dbb879;
+            transform: scale(1.1);
+        }
+        .copyright {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.8rem;
+            opacity: 0.6;
+            width: 100%;
+        }
+        .toast-msg {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #2c2c2c;
+            color: #fff2e4;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            z-index: 999;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+
+        @media (max-width: 768px) {
+            .masonry-grid { column-count: 1; }
+            .hero-content h1 { font-size: 2.5rem; }
+            .time-unit span { font-size: 1.8rem; }
+            .section-title { font-size: 2rem; }
+            .brother-card { padding: 0.7rem 1.5rem; }
+            .ganesh-text { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Floating Language Toggle Circle (Top Right) -->
+<div class="lang-toggle-circle" id="floatingLangToggle">
+    <span>E/म</span>
+</div>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="ganesh-text">श्री गणेशाय नमः</div>
+        <div class="ganesh-circle">
+            <img src="./images/ganpati.jpg" alt="Lord Ganesh">
+        </div>
+        <h1>Avinash & Renuka</h1>
+        <p id="heroSub">We're getting married! ✨ <br> Join us as we begin our forever</p>
+        <div class="btn-group">
+            <a href="#prewedding-video" class="btn" id="watchBtn"><i class="fas fa-play-circle"></i> Watch Pre-wedding Film</a>
+            <a href="#invitation-card" class="btn btn-outline" id="viewInviteBtn"><i class="fas fa-envelope-open-text"></i> View Invitation</a>
+        </div>
+        <div class="wedding-card-btn-special">
+            <button id="weddingCardHeroBtn" class="btn btn-wedding-card"><i class="fas fa-heart"></i> ❖ Wedding Card ❖</button>
+        </div>
+    </div>
+</section>
+
+<!-- PRE-WEDDING VIDEO -->
+<div class="section" id="prewedding-video">
+    <h2 class="section-title" id="preWedTitle">✨ Pre Wedding Moments ✨</h2>
+    <div class="video-wrapper">
+        <div class="video-container">
+            <video controls poster="./images/img14.jpeg">
+                <source src="./images/video.mp4" type="video/mp4">
+                Your browser does not support video.
+            </video>
+        </div>
+    </div>
+    <p style="text-align: center; margin-top: 1rem;" id="videoCaption">❤️ Our journey to forever — cherish every moment</p>
+</div>
+
+<!-- INVITATION CARD SECTION (language controlled by floating toggle) -->
+<div class="section" id="invitation-card">
+    <h2 class="section-title" id="inviteTitle">The Grand Wedding</h2>
+    <div class="invitation-card" id="invitationCardEl">
+        <h3 id="cardHeading">🌸 You're Cordially Invited 🌸</h3>
+        <div class="card-details" id="cardDetails">
+            <p><i class="fas fa-calendar-alt"></i> <strong>Friday, 08 May 2026</strong></p>
+            <p><i class="fas fa-clock"></i> Evening 7:00 PM onwards</p>
+            <p><i class="fas fa-map-marker-alt"></i> Venue: <a href="https://maps.app.goo.gl/FqyCqNEZdpn5DvCt6" target="_blank" rel="noopener">View on Google Maps →</a></p>
+            <p><i class="fas fa-heart" style="color:#c57f3a;"></i> Reception · Dinner · Blessings Ceremony</p>
+        </div>
+        <div class="card-icons">
+            <button id="downloadPDFBtn"><i class="fas fa-download"></i> Download PDF Card</button>
+            <button id="shareInviteBtn"><i class="fas fa-share-alt"></i> Share Invitation</button>
+        </div>
+    </div>
+</div>
+
+<!-- TIMER SECTION -->
+<div class="section">
+    <h2 class="section-title" id="timerTitle">❤️ Counting Down to Forever ❤️</h2>
+    <div class="timer-section">
+        <div class="timer-box">
+            <div class="time-unit"><span id="days">00</span><p id="daysLabel">Days</p></div>
+            <div class="time-unit"><span id="hours">00</span><p id="hoursLabel">Hours</p></div>
+            <div class="time-unit"><span id="minutes">00</span><p id="minsLabel">Minutes</p></div>
+            <div class="time-unit"><span id="seconds">00</span><p id="secsLabel">Seconds</p></div>
+        </div>
+        <p style="margin-top: 1.2rem;" id="timerFooter">🎉 Wedding Day — 8th May 2026 🎉</p>
+    </div>
+</div>
+
+<!-- MASONRY GALLERY -->
+<div class="section">
+    <h2 class="section-title" id="galleryTitle">📸 Pre-Wedding Glimpses</h2>
+    <div class="masonry-grid" id="masonryGallery"></div>
+    <p style="text-align: center; margin-top: 2rem; font-size: 0.9rem; opacity:0.8;" id="galleryCaption">✨ each frame tells a story ✨</p>
+</div>
+
+<!-- CHILD VIDEOS SECTION -->
+<div class="section">
+    <h2 class="section-title" id="childVideosTitle">👶🏻 Little Blessings | Uncle's & Mama's Wedding</h2>
+    <div class="two-videos-grid">
+        <div class="video-card">
+            <div class="video-wrapper">
+                <div class="video-container">
+                    <video controls poster="./images/laadu.jpeg">
+                        <source src="images/laadu.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+            <h3 id="child1Name"><i class="fas fa-child"></i> Laadu - Precious Moment</h3>
+        </div>
+        <div class="video-card">
+            <div class="video-wrapper">
+                <div class="video-container">
+                    <video controls poster="./images/vaamika.jpeg">
+                        <source src="images/vaamika.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+            <h3 id="child2Name"><i class="fas fa-child"></i> Vaamika - Adorable Moment</h3>
+        </div>
+    </div>
+    <p style="text-align: center; margin-top: 1rem;" id="childCaption">✨ Uncle's & Mama's wedding — innocent joy ✨</p>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <h1 style="text-align: center; margin-bottom: 20px;" id="contactTitle">Contact to Brothers</h1>
+    <div class="footer-container"> 
+        <a href="tel:7385478412" class="brother-card" style="text-decoration: none;">
+            <i class="fas fa-user-tie"></i>
+            <div class="brother-info">
+                <h4>Vijay Bharti</h4>
+                <p><i class="fas fa-phone-alt"></i> Call Now: 7385478412</p>
+            </div>
+        </a>
+        <a href="tel:9637003820" class="brother-card" style="text-decoration: none;">
+            <i class="fas fa-user-astronaut"></i>
+            <div class="brother-info">
+                <h4>Shrinivas Bharti</h4>
+                <p><i class="fas fa-phone-alt"></i> Call Now: 9637003820</p>
+            </div>
+        </a>
+        <div class="social-links">
+            <a href="https://wa.me/919689453789" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://www.instagram.com/avi_bharti_8180?igsh=YmR1cXBpOXlwdHls" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+    </div>
+    <div class="copyright">
+        <p>Made By ©Ganesh Bharti</p>
+    </div>
+</footer>
+
+<div id="toastMessage" class="toast-msg"></div>
+
+<script>
+    // ----- TIMER (08 May 2026 19:00) -----
+    function updateTimer() {
+        const weddingDate = new Date(2026, 4, 8, 19, 0, 0);
+        const now = new Date().getTime();
+        const distance = weddingDate - now;
+        if (distance < 0) {
+            document.getElementById('days').innerText = '00';
+            document.getElementById('hours').innerText = '00';
+            document.getElementById('minutes').innerText = '00';
+            document.getElementById('seconds').innerText = '00';
+            return;
+        }
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (86400000)) / (3600000));
+        const minutes = Math.floor((distance % 3600000) / 60000);
+        const seconds = Math.floor((distance % 60000) / 1000);
+        document.getElementById('days').innerText = days < 10 ? '0' + days : days;
+        document.getElementById('hours').innerText = hours < 10 ? '0' + hours : hours;
+        document.getElementById('minutes').innerText = minutes < 10 ? '0' + minutes : minutes;
+        document.getElementById('seconds').innerText = seconds < 10 ? '0' + seconds : seconds;
+    }
+    updateTimer();
+    setInterval(updateTimer, 1000);
+
+    // Toast helper
+    function showToast(msg, duration = 2500) {
+        const toast = document.getElementById('toastMessage');
+        toast.innerText = msg;
+        toast.style.opacity = '1';
+        setTimeout(() => toast.style.opacity = '0', duration);
+    }
+
+    // ----- LANGUAGE TRANSLATIONS (English & Marathi) -----
+    let currentLang = 'en'; // 'en' or 'mr'
+
+    const translations = {
+        en: {
+            heroSub: "We're getting married! ✨ <br> Join us as we begin our forever",
+            watchBtn: "Watch Pre-wedding Film",
+            viewInviteBtn: "View Invitation",
+            preWedTitle: "✨ Pre Wedding Moments ✨",
+            videoCaption: "❤️ Our journey to forever — cherish every moment",
+            inviteTitle: "The Grand Wedding",
+            cardHeading: "🌸 You're Cordially Invited 🌸",
+            cardDetails: `<p><i class="fas fa-calendar-alt"></i> <strong>Friday, 08 May 2026</strong></p>
+                          <p><i class="fas fa-clock"></i> morning 11.15 AM </p>
+                          <p><i class="fas fa-map-marker-alt"></i> Venue: <a href="https://maps.app.goo.gl/FqyCqNEZdpn5DvCt6" target="_blank">View on Google Maps →</a></p>
+                          <p><i class="fas fa-heart" style="color:#c57f3a;"></i>Wedding Venue : Z.P. School Yelki Taluka: Kalamnuri, District: Hingoli</p>`,
+            timerTitle: "❤️ Counting Down to Forever ❤️",
+            daysLabel: "Days", hoursLabel: "Hours", minsLabel: "Minutes", secsLabel: "Seconds",
+            timerFooter: "🎉 Wedding Day — 8th May 2026 🎉",
+            galleryTitle: "📸 Pre-Wedding Glimpses",
+            galleryCaption: "✨ each frame tells a story ✨",
+            childVideosTitle: "👶🏻 Little Blessings | Uncle's & Mama's Wedding",
+            child1Name: "<i class='fas fa-child'></i> Laadu - Precious Moment",
+            child2Name: "<i class='fas fa-child'></i> Vaamika - Adorable Moment",
+            childCaption: "✨ Uncle's & Mama's wedding — innocent joy ✨",
+            contactTitle: "Contact to Brothers"
+        },
+        mr: {
+            heroSub: "आम्ही लग्न करत आहोत! ✨ <br> आमच्या आनंदात सहभागी व्हा",
+            watchBtn: "प्री-वेडिंग पहा",
+            viewInviteBtn: "निमंत्रण पहा",
+            preWedTitle: "✨ प्री-वेडिंग क्षण ✨",
+            videoCaption: "❤️ आमचा प्रवास कायमचा — प्रत्येक क्षण जपून ठेवा",
+            inviteTitle: "विवाह सोहळा",
+            cardHeading: "🌸 हार्दिक आमंत्रण 🌸",
+            cardDetails: `<p><i class="fas fa-calendar-alt"></i> <strong>शुक्रवार, ८ मे २०२६</strong></p>
+                          <p><i class="fas fa-clock"></i>सकाळी ११:१५ वाजता</p>
+                          <p><i class="fas fa-map-marker-alt"></i> स्थळ: <a href="https://maps.app.goo.gl/FqyCqNEZdpn5DvCt6" target="_blank">नकाशा पहा →</a></p>
+                          <p><i class="fas fa-heart" style="color:#c57f3a;"></i> विवाह स्थळ : जि.प.शाळा येलकी ता.कळमनुरी जि. हिंगोली</p>`,
+            timerTitle: "❤️ लग्नाची उलटी गणना ❤️",
+            daysLabel: "दिवस", hoursLabel: "तास", minsLabel: "मिनिटे", secsLabel: "सेकंद",
+            timerFooter: "🎉 विवाह दिन — ८ मे २०२६ 🎉",
+            galleryTitle: "📸 प्री-वेडिंग झलक",
+            galleryCaption: "✨ प्रत्येक फ्रेम एक गोष्ट सांगते ✨",
+            childVideosTitle: "👶🏻 छोटे आशीर्वाद | काका & मामाचा विवाह",
+            child1Name: "<i class='fas fa-child'></i> लाडू - प्रिय क्षण",
+            child2Name: "<i class='fas fa-child'></i> वामिका - गोड क्षण",
+            childCaption: "✨ काका & मामाचा विवाह — निरागस आनंद ✨",
+            contactTitle: "भावांशी संपर्क"
+        }
+    };
+
+    function applyLanguage(lang) {
+        const t = translations[lang];
+        if (!t) return;
+        document.getElementById('heroSub').innerHTML = t.heroSub;
+        document.getElementById('watchBtn').innerHTML = `<i class="fas fa-play-circle"></i> ${t.watchBtn}`;
+        document.getElementById('viewInviteBtn').innerHTML = `<i class="fas fa-envelope-open-text"></i> ${t.viewInviteBtn}`;
+        document.getElementById('preWedTitle').innerHTML = t.preWedTitle;
+        document.getElementById('videoCaption').innerHTML = t.videoCaption;
+        document.getElementById('inviteTitle').innerHTML = t.inviteTitle;
+        document.getElementById('cardHeading').innerHTML = t.cardHeading;
+        document.getElementById('cardDetails').innerHTML = t.cardDetails;
+        document.getElementById('timerTitle').innerHTML = t.timerTitle;
+        document.getElementById('daysLabel').innerHTML = t.daysLabel;
+        document.getElementById('hoursLabel').innerHTML = t.hoursLabel;
+        document.getElementById('minsLabel').innerHTML = t.minsLabel;
+        document.getElementById('secsLabel').innerHTML = t.secsLabel;
+        document.getElementById('timerFooter').innerHTML = t.timerFooter;
+        document.getElementById('galleryTitle').innerHTML = t.galleryTitle;
+        document.getElementById('galleryCaption').innerHTML = t.galleryCaption;
+        document.getElementById('childVideosTitle').innerHTML = t.childVideosTitle;
+        document.getElementById('child1Name').innerHTML = t.child1Name;
+        document.getElementById('child2Name').innerHTML = t.child2Name;
+        document.getElementById('childCaption').innerHTML = t.childCaption;
+        document.getElementById('contactTitle').innerHTML = t.contactTitle;
+    }
+
+    function toggleLanguage() {
+        currentLang = currentLang === 'en' ? 'mr' : 'en';
+        applyLanguage(currentLang);
+        showToast(currentLang === 'en' ? "Switched to English" : "मराठीमध्ये बदलले", 1500);
+    }
+
+    // ----- PDF DOWNLOAD from images/wedding-card.pdf -----
+    function downloadPDF() {
+        const pdfUrl = './images/wedding-card.pdf';
+        const link = document.createElement('a');
+        link.href = pdfUrl;
+        link.download = 'wedding-card.pdf';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast("Downloading PDF card...", 2000);
+    }
+
+    // Share invitation
+    async function shareInvitation() {
+        const shareText = currentLang === 'en' 
+            ? `✨ Wedding Invitation ✨\nAvinash & Renuka\nDate: 08 May 2026, 11.15 AM\nVenue: https://maps.app.goo.gl/FqyCqNEZdpn5DvCt6\nBlessings & Joy!`
+            : `✨ विवाह निमंत्रण ✨\nअविनाश आणि रेणुका\nतारीख: ८ मे २०२६, सकाळी ११.१५ \nस्थळ: https://maps.app.goo.gl/FqyCqNEZdpn5DvCt6\nशुभेच्छा!`;
+        if (navigator.share) {
+            try {
+                await navigator.share({ title: 'Wedding Invitation', text: shareText, url: window.location.href });
+                showToast("Shared successfully!", 1500);
+            } catch(e) { if(e.name !== 'AbortError') showToast("Manual copy needed", 1000); }
+        } else {
+            try {
+                await navigator.clipboard.writeText(shareText + " " + window.location.href);
+                showToast("Invitation details copied!", 2000);
+            } catch(err) {
+                prompt("Copy this text:", shareText);
+            }
+        }
+    }
+
+    function scrollToWeddingCard() {
+        const invSection = document.getElementById('invitation-card');
+        if (invSection) {
+            invSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            showToast("💌 Wedding Card", 1200);
+        }
+    }
+
+    // ----- MASONRY GALLERY (31 images) -----
+    function generateMasonryGallery() {
+        const container = document.getElementById('masonryGallery');
+        if (!container) return;
+        const totalPhotos = 31;
+        let html = '';
+        for (let i = 1; i <= totalPhotos; i++) {
+            const imgNumber = i < 10 ? `0${i}` : `${i}`;
+            const imgSrc = `images/img${imgNumber}.jpeg`;
+            html += `
+                <div class="masonry-item">
+                    <img src="${imgSrc}" alt="Pre-wedding moment ${i}" loading="lazy" onerror="this.onerror=null; this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="img-fallback" style="display: none; min-height: ${280 + (i % 4) * 40}px;">
+                        <i class="fas fa-camera-retro"></i>
+                        <span>✨ Photo ${imgNumber} ✨</span>
+                        <small>Avinash & Renuka</small>
+                    </div>
+                    <div class="grid-caption">
+                        <i class="fas fa-heart" style="color:#c57f3a;"></i> Everlasting Love
+                    </div>
+                </div>
+            `;
+        }
+        container.innerHTML = html;
+        document.querySelectorAll('.masonry-item img').forEach(img => {
+            if (img.complete && img.naturalWidth === 0) {
+                img.style.display = 'none';
+                const fb = img.nextElementSibling;
+                if (fb && fb.classList.contains('img-fallback')) fb.style.display = 'flex';
+            }
+        });
+    }
+
+    // ----- INITIALIZE -----
+    document.addEventListener('DOMContentLoaded', () => {
+        generateMasonryGallery();
+        applyLanguage('en'); // default English
+
+        // Floating toggle button event
+        const floatingToggle = document.getElementById('floatingLangToggle');
+        if (floatingToggle) floatingToggle.addEventListener('click', toggleLanguage);
+
+        // PDF download & share & scroll
+        document.getElementById('downloadPDFBtn').addEventListener('click', downloadPDF);
+        document.getElementById('shareInviteBtn').addEventListener('click', shareInvitation);
+        document.getElementById('weddingCardHeroBtn').addEventListener('click', scrollToWeddingCard);
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === "#" || href === "") return;
+                e.preventDefault();
+                const targetId = href.substring(1);
+                const target = document.getElementById(targetId);
+                if (target) target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    });
+</script>
+</body>
+</html>
+```
